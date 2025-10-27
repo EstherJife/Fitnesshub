@@ -1,0 +1,185 @@
+.landing-page {
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #ffe4ec, #f472b6, #000);
+    color: white;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: black;
+  }
+  
+  .logo-icon {
+    color: #ec4899;
+  }
+  
+  /* Navigation */
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    margin: 0 0.8rem;
+    transition: color 0.3s;
+  }
+  
+  .nav-links a:hover {
+    color: #f9a8d4;
+  }
+  
+  .nav-buttons {
+    display: flex;
+    gap: 1rem;
+  }
+  
+  .btn-primary {
+    background: #ec4899;
+    padding: 0.6rem 1.5rem;
+    border-radius: 9999px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  
+  .btn-primary:hover {
+    background: #db2777;
+    transform: scale(1.05);
+  }
+  
+  .btn-outline {
+    border: 2px solid #f9a8d4;
+    color: #f9a8d4;
+    padding: 0.6rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+  }
+  
+  .btn-outline:hover {
+    background: #f9a8d4;
+    color: black;
+  }
+  
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 8rem 1.5rem;
+  }
+  
+  .hero h2 {
+    font-size: 3.5rem;
+    background: linear-gradient(to right, black, #db2777, #f9a8d4);
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 1.5rem;
+  }
+  
+  .hero p {
+    color: #f3f4f6;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+  }
+  
+  .highlight {
+    color: #ec4899;
+    font-weight: 600;
+  }
+  
+  .hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  
+  /* Motivation Banner */
+  .motivation-banner {
+    background: linear-gradient(to right, #f472b6, #ec4899);
+    color: black;
+    padding: 2rem;
+    border-radius: 1rem;
+    text-align: center;
+    margin: 3rem 4rem;
+    font-weight: 600;
+    font-size: 1.3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  /* Workouts */
+  .workouts {
+    background: black;
+    color: #f9a8d4;
+    text-align: center;
+    padding: 6rem 2rem;
+  }
+  
+  .workouts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  
+  .workout-card {
+    border-radius: 1.5rem;
+    padding: 2rem;
+    color: black;
+    transition: transform 0.3s;
+    box-shadow: 0 4px 20px rgba(255, 192, 203, 0.2);
+  }
+  
+  .workout-card:hover {
+    transform: scale(1.05);
+  }
+  
+  .beginner {
+    background: linear-gradient(to bottom right, #ec4899, #f9a8d4);
+  }
+  
+  .intermediate {
+    background: linear-gradient(to bottom right, #f9a8d4, #fbcfe8);
+  }
+  
+  .advanced {
+    background: linear-gradient(to bottom right, #fbcfe8, #ffe4ec);
+  }
+  
+  /* Footer */
+  .footer {
+    background: #ec4899;
+    color: black;
+    text-align: center;
+    padding: 2rem 0;
+    font-weight: 500;
+    font-size: 1.1rem;
+  }
+  

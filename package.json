@@ -1,0 +1,26 @@
+{
+  "name": "Fitnesshub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.18.3",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.15",
+    "@tailwindcss/postcss": "^4.1.15",
+    "autoprefixer": "^10.4.21",
+    "firebase-tools": "^14.21.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "4.1.15"
+  }
+}

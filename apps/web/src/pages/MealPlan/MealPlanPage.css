@@ -1,0 +1,115 @@
+/* Page background */
+.mealplan-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fbcfe8, #f9a8d4, #ec4899);
+    display: flex;
+    flex-direction: column;
+    font-family: "Poppins", sans-serif;
+  }
+  
+  /* Navbar */
+  .navbar {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #111827;
+  }
+  
+  .nav-links a {
+    margin-left: 1rem;
+    text-decoration: none;
+    font-weight: 500;
+    color: #1f2937;
+    transition: color 0.3s ease;
+  }
+  
+  .nav-links a:hover {
+    color: #db2777;
+  }
+  
+  /* Main content */
+  .mealplan-main {
+    padding: 2rem;
+    flex: 1;
+  }
+  
+  .page-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 2rem;
+    animation: fadeIn 1s ease;
+  }
+  
+  /* Meal grid */
+  .meal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .meal-card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: fadeIn 1s ease;
+  }
+  
+  .meal-card h3 {
+    color: #111827;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .meal-card p {
+    color: #374151;
+    margin-bottom: 1rem;
+  }
+  
+  .meal-card button {
+    background-color: #ec4899;
+    color: white;
+    border: none;
+    padding: 0.7rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .meal-card button:hover {
+    background-color: #db2777;
+  }
+  
+  /* Fade-in animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .meal-card button.completed {
+    background-color: #16a34a; /* green */
+    color: white;
+    transition: background 0.3s ease;
+  }
+  
