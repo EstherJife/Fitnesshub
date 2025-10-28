@@ -15,9 +15,9 @@ export default function LandingPage() {
 
         <nav className="nav">
           <div className="nav-links">
-            <Link to="/workouts">Workouts</Link>
-            <Link to="/mealplan">MealPlan</Link>
-            <Link to="/dashboard">Dashboard</Link>
+            <Link to="/login">Workouts</Link>
+            <Link to="/login">MealPlan</Link>
+            <Link to="/login">Dashboard</Link>
           </div>
 
           <div className="nav-buttons">
@@ -42,7 +42,7 @@ export default function LandingPage() {
           <Link to="/signup" className="btn-primary">
             Get Started
           </Link>
-          <Link to="/workouts" className="btn-outline">
+          <Link to="/login" className="btn-outline">
             Explore Workouts
           </Link>
         </div>
