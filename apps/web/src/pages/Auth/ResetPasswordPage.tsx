@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "./AuthPages.css";
 import { auth } from "../../src/firebaseConfig";
 import { sendPasswordResetEmail } from "firebase/auth";
+import Button from "../../components/shared/Button";
 
 export default function ResetPasswordPage() {
   const [email, setEmail] = useState("");
@@ -39,7 +39,9 @@ export default function ResetPasswordPage() {
             />
           </div>
 
-          <button type="submit">Send Reset Link</button>
+          <Button type="submit" variant="primary" size="full-width">
+            Send Reset Link
+          </Button>
         </form>
 
         <div className="reset-links">

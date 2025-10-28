@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "./AuthPages.css";
 import { auth } from "../../src/firebaseConfig";
 import { createUserWithEmailAndPassword } from "firebase/auth";
+import Button from "../../components/shared/Button";
 
 export default function SignUpPage() {
   const [email, setEmail] = useState("");
@@ -136,7 +136,9 @@ export default function SignUpPage() {
             />
           </div>
 
-          <button type="submit">Sign Up</button>
+          <Button type="submit" variant="primary" size="full-width">
+            Sign Up
+          </Button>
           
 
         </form>

@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import "./MealPlanPage.css";
 import { auth, db } from "../../src/firebaseConfig";
 import { doc, updateDoc, getDoc, setDoc } from "firebase/firestore";
+import Navigation from "../../components/shared/Navigation";
+import Button from "../../components/shared/Button";
 
 interface Meal {
   id: number;
@@ -191,10 +191,21 @@ export default function MealPlanPage() {
   const [filterCategory, setFilterCategory] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState('');
 
+  // Authentication state
+  const [isLoggedIn, setIsLoggedIn] = useState(!!auth.currentUser);
+
   // Load daily progress
   useEffect(() => {
     loadDailyProgress();
   }, [selectedDate]);
+
+  // Authentication state listener
+  useEffect(() => {
+    const unsubscribe = auth.onAuthStateChanged((user) => {
+      setIsLoggedIn(!!user);
+    });
+    return unsubscribe;
+  }, []);
 
   const loadDailyProgress = async () => {
     if (!auth.currentUser) {
@@ -343,14 +354,7 @@ export default function MealPlanPage() {
   return (
     <div className="mealplan-page">
       {/* Navigation Bar */}
-      <nav className="navbar">
-        <h1 className="logo">FitnessHub</h1>
-        <div className="nav-links">
-          <Link to="/dashboard">Dashboard</Link>
-          <Link to="/workouts">Workouts</Link>
-          <Link to="/login">Logout</Link>
-        </div>
-      </nav>
+      <Navigation isLoggedIn={isLoggedIn} />
 
       {/* Main Content */}
       <main className="mealplan-main">
@@ -572,18 +576,20 @@ export default function MealPlanPage() {
               </div>
 
               <div className="meal-actions">
-                <button 
-                  className="view-recipe-btn"
+                <Button 
+                  variant="secondary"
+                  size="default"
                   onClick={() => setSelectedMeal(meal)}
                 >
                   View Recipe
-                </button>
-                <button 
-                  className="log-meal-btn"
+                </Button>
+                <Button 
+                  variant="primary"
+                  size="default"
                   onClick={() => logMeal(meal)}
                 >
                   Log Meal
-                </button>
+                </Button>
               </div>
             </div>
           ))}
@@ -595,12 +601,13 @@ export default function MealPlanPage() {
             <div className="recipe-modal-content">
               <div className="modal-header">
                 <h2>{selectedMeal.title}</h2>
-                <button 
-                  className="close-modal"
+                <Button 
+                  variant="secondary"
+                  size="small"
                   onClick={() => setSelectedMeal(null)}
                 >
                   ×
-                </button>
+                </Button>
               </div>
 
               <div className="recipe-details">
@@ -636,10 +643,10 @@ export default function MealPlanPage() {
                 <div className="portion-selector">
                   <h3>Log This Meal</h3>
                   <div className="portion-buttons">
-                    <button onClick={() => logMeal(selectedMeal, 0.5)}>Half Portion</button>
-                    <button onClick={() => logMeal(selectedMeal, 1)}>Full Portion</button>
-                    <button onClick={() => logMeal(selectedMeal, 1.5)}>1.5 Portions</button>
-                    <button onClick={() => logMeal(selectedMeal, 2)}>Double Portion</button>
+                    <Button onClick={() => logMeal(selectedMeal, 0.5)} variant="primary" size="default">Half Portion</Button>
+                    <Button onClick={() => logMeal(selectedMeal, 1)} variant="primary" size="default">Full Portion</Button>
+                    <Button onClick={() => logMeal(selectedMeal, 1.5)} variant="primary" size="default">1.5 Portions</Button>
+                    <Button onClick={() => logMeal(selectedMeal, 2)} variant="primary" size="default">Double Portion</Button>
                   </div>
                 </div>
               </div>

@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import './index.css'; // Tailwind + global CSS
+import './styles/main.css'; // Unified CSS with Tailwind + brand styles
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(

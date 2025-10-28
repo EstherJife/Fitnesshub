@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import "./WorkoutsPage.css";
 import { auth, db } from "../../src/firebaseConfig";
 import { doc, updateDoc, arrayUnion, getDoc, setDoc } from "firebase/firestore";
+import Navigation from "../../components/shared/Navigation";
+import Button from "../../components/shared/Button";
 
 interface WorkoutRecord {
   id: number;
@@ -86,6 +86,10 @@ export default function WorkoutsPage() {
     workoutDates: []
   });
 
+  // Authentication state
+  const [isLoggedIn] = useState(!!auth.currentUser);
+
+
   // Load streak data on component mount
   useEffect(() => {
     loadStreakData();
@@ -151,7 +155,7 @@ export default function WorkoutsPage() {
     let tempStreak = 0;
     
     const today = new Date();
-    const todayStr = today.toISOString().split('T')[0];
+    
     
     // Calculate current streak (consecutive days from today backwards)
     for (let i = 0; i < 30; i++) { // Check last 30 days
@@ -328,14 +332,7 @@ export default function WorkoutsPage() {
   return (
     <div className="workouts-page">
       {/* Navbar */}
-      <nav className="navbar">
-        <h1 className="logo">FitnessHub</h1>
-        <div className="nav-links">
-          <Link to="/dashboard">Dashboard</Link>
-          <Link to="/mealplan">Meal Plan</Link>
-          <Link to="/login">Logout</Link>
-        </div>
-      </nav>
+      <Navigation isLoggedIn={isLoggedIn} />
 
       {/* Main content */}
       <main className="workouts-main">
@@ -396,9 +393,9 @@ export default function WorkoutsPage() {
             <div key={workout.id} className="workout-card">
               <h3>{workout.title}</h3>
               <p>{workout.description}</p>
-              <button onClick={() => startWorkout(workout)}>
+              <Button onClick={() => startWorkout(workout)} variant="primary" size="default">
                 Start Workout
-              </button>
+              </Button>
             </div>
           ))}
         </div>
@@ -445,16 +442,16 @@ export default function WorkoutsPage() {
               </p>
               <h4>{activeWorkout.exercises[currentExercise]}</h4>
 
-              <button onClick={completeExercise} disabled={loading}>
+              <Button onClick={completeExercise} disabled={loading} variant="primary" size="default">
                 {loading ? "Saving..." : "Mark as Complete"}
-              </button>
-              <button
-                className="close-btn"
+              </Button>
+              <Button
+                variant="secondary"
                 onClick={() => setIsWorkoutStarted(false)}
                 disabled={loading}
               >
                 Cancel
-              </button>
+              </Button>
             </div>
           </div>
         )}

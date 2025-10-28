@@ -1,7 +1,10 @@
-import { ReactNode, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
+import { onAuthStateChanged } from "firebase/auth";
+import type { User } from "firebase/auth";
 import { Navigate } from "react-router-dom";
-//import { auth } from "../src/firebaseConfig";
-import { onAuthStateChanged, User } from "firebase/auth";
+import { auth } from "../src/firebaseConfig";
+
 
 interface PrivateRouteProps {
   children: ReactNode;

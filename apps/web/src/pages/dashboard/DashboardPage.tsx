@@ -1,9 +1,10 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import "./DashboardPage.css";
 import { signOut } from "firebase/auth";
 import { auth, db } from "../../src/firebaseConfig";
 import { doc, getDoc } from "firebase/firestore";
+import Navigation from "../../components/shared/Navigation";
+import Button from "../../components/shared/Button";
 
 interface StreakData {
   currentStreak: number;
@@ -74,24 +75,7 @@ export default function DashboardPage() {
   return (
     <div className="dashboard-container">
       {/* Navigation Bar */}
-      <nav className="dashboard-nav">
-        <h1>FitnessHub</h1>
-        <div className="nav-links">
-          <Link to="/mealplan">Meal Plan</Link>
-          <Link to="/workouts">Workouts</Link>
-          <span
-            onClick={handleLogout}
-            style={{
-              cursor: "pointer",
-              color: "inherit",
-              textDecoration: "none",
-              marginLeft: "16px",
-            }}
-          >
-            Logout
-          </span>
-        </div>
-      </nav>
+      <Navigation isLoggedIn={true} onLogout={handleLogout} />
 
       {/* Main Dashboard Content */}
       <main className="dashboard-main">
@@ -137,8 +121,16 @@ export default function DashboardPage() {
 
           {/* Quick Links */}
           <div className="quick-links">
-            <Link to="/mealplan">Go to Meal Plan</Link>
-            <Link to="/workouts">Go to Workouts</Link>
+            <Link to="/mealplan" style={{ textDecoration: 'none' }}>
+              <Button variant="primary" size="large">
+                Go to Meal Plan
+              </Button>
+            </Link>
+            <Link to="/workouts" style={{ textDecoration: 'none' }}>
+              <Button variant="secondary" size="large">
+                Go to Workouts
+              </Button>
+            </Link>
           </div>
         </div>
       </main>
